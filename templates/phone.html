@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#060f20">
+<meta name="description" content="一头鲸从深海游进银河。30 秒原创动画短片，戴上耳机听鲸歌。">
+<meta property="og:title" content="鲸跃星河">
+<meta property="og:description" content="一头鲸从深海游进银河。">
+<meta property="og:image" content="../cover.jpg">
+<title>鲸跃星河 · A Whale Among the Stars</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23060f20'/%3E%3Cpath fill='%23f5e1bb' d='M4 10Q17 9 20 18Q23 9 36 10Q33 20 25 21L20 32L15 21Q7 20 4 10Z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--ink:#060f20;--mist:#f7f6f2;--star:#f5e1bb;--ice:#c8dae8;--tide:#173757}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--mist);background:var(--ink);font:16px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button,a{color:inherit;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+button{border:0;padding:0;background:none}
+:focus-visible{outline:3px solid var(--star);outline-offset:7px}
+svg{display:block;flex:none}
+main{position:relative;min-height:100vh;min-height:100svh;isolation:isolate;overflow:hidden;display:grid;align-items:center}
+.art,.shade{position:absolute;inset:0;z-index:-2}
+.art{background:var(--image) 69.6% 50%/cover no-repeat;transform-origin:70% 47%;animation:drift 23s ease-in-out infinite alternate}
+.shade{z-index:-1;background:linear-gradient(90deg,rgba(6,15,32,.68),rgba(6,15,32,.29) 37%,transparent 63%),linear-gradient(0deg,rgba(6,15,32,.58),transparent 23%,transparent 80%,rgba(6,15,32,.16))}
+@keyframes drift{to{transform:scale(1.036)}}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}}
+.top,.foot{position:absolute;left:5.1vw;right:5.1vw;display:flex;align-items:center;justify-content:space-between}
+.top{top:max(4.4vh,env(safe-area-inset-top))}
+.foot{bottom:max(5.2vh,env(safe-area-inset-bottom));color:var(--ice);font-size:13px;letter-spacing:.14em}
+.mark{color:var(--star);width:64px;height:auto}
+.action,.sound,.play,.runtime,.cta,.exit,.more{display:inline-flex;align-items:center}
+.action,.exit{gap:9px;min-height:44px;font-size:14px;letter-spacing:.09em;text-shadow:0 1px 6px var(--ink)}
+.action:hover,.exit:hover,.more:hover{color:var(--star)}
+.copy{padding:110px 0 110px 10vw;width:fit-content;animation:appear 1s ease-out both}
+h1{font:400 clamp(52px,6.85vw,124px)/1.2 "STKaiti","KaiTi","Kaiti SC","Songti SC","SimSun",serif;letter-spacing:.105em;margin:0 -.105em 0 0;text-shadow:0 2px 25px rgba(6,15,32,.36)}
+.english{font:400 clamp(11px,1.05vw,19px)/1.4 Georgia,"Times New Roman",serif;color:var(--star);letter-spacing:.28em;text-transform:uppercase;margin:10px 0 0 .4em}
+.cta{gap:23px;margin-top:clamp(34px,6.2vh,69px);margin-left:.34em}
+.play{gap:13px;padding:0 26px;min-height:54px;border-radius:60px;background:var(--mist);color:var(--ink);font-size:16px;letter-spacing:.095em;transition:transform .23s,background-color .23s}
+.play:hover{background:var(--star);transform:translateY(-2px)}
+.quality{display:block;margin:20px 0 0 6px;color:var(--ice);font-size:13px;letter-spacing:.08em}
+.quality select{padding:7px 11px;color:var(--mist);margin-left:10px;background:#0b1c32;border:1px solid #a7cbe166;font:inherit;border-radius:8px}
+@media(max-height:680px){.quality{margin-top:10px}.sound{display:none}}
+.play:active{transform:scale(.98)}
+.runtime{gap:13px;font:14px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.07em;color:var(--ice)}
+.runtime:before{content:"";width:32px;height:1px;background:currentColor;opacity:.57}
+.sound{gap:10px}
+dialog{background:var(--ink);padding:0;border:none;color:var(--mist);width:100%;max-width:none;height:100%;max-height:none;margin:0}
+dialog::backdrop{background:var(--ink)}
+dialog[open]{display:grid;place-items:center}
+video{display:block;width:100%;height:100%;max-width:75vh;max-width:75dvh;max-height:100vh;max-height:100dvh;object-fit:contain;background:#02050b}
+.exit{position:absolute;top:max(16px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));padding:0 16px;border-radius:60px;background:rgba(6,15,32,.68);z-index:1}
+#message{position:fixed;bottom:11vh;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;border-radius:8px;background:var(--tide);padding:12px 20px;font-size:14px}
+#message:empty{display:none}
+#failed{text-align:center;max-width:85vw}
+.more{color:var(--star);border-bottom:1px solid currentColor;padding:6px}
+@media(max-aspect-ratio:11/10){
+ main{align-items:end}
+ .art{inset:-5% 0 31%;background-position:74% 50%;mask-image:linear-gradient(to bottom,black 81%,transparent)}
+ .shade{background:linear-gradient(0deg,var(--ink) 13%,rgba(6,15,32,.74) 25%,transparent 52%,transparent 78%,rgba(6,15,32,.3))}
+ .copy{width:100%;text-align:center;padding:0 14px max(9.5vh,calc(env(safe-area-inset-bottom) + 55px))}
+ h1{font-size:clamp(38px,12vw,84px)}
+ .english{font-size:clamp(9px,2.43vw,15px);margin:8px 0 0;letter-spacing:.25em}
+ .cta{margin:clamp(20px,3.5vh,42px) 0 0;gap:18px}
+ .play{min-height:48px;font-size:15px;padding:0 22px}
+ .runtime{font-size:13px}
+ .runtime:before{width:20px}
+ .top{top:max(18px,env(safe-area-inset-top));left:6vw;right:6vw}
+ .mark{width:50px}
+ .foot{justify-content:center;font-size:12px;bottom:max(3.4vh,env(safe-area-inset-bottom))}
+}
+@media(min-aspect-ratio:2/1){
+ .art{background-size:auto 115%;background-position:80% 53%;mask-image:linear-gradient(to right,transparent 13%,black 52%)}
+ .copy{padding-block:80px}
+ h1{font-size:min(14vh,98px)}
+ .cta{margin-top:5vh}
+ .foot{bottom:4vh}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .top{top:10px}.mark{width:44px}.foot{display:none}
+ .copy{padding:70px 0 50px 7vw}h1{font-size:8vw}
+ .english{font-size:10px}.play{min-height:44px;font-size:14px;padding:0 19px}
+ .cta{gap:12px;margin-top:22px}.runtime:before{width:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-aspect-ratio: 11/10){.art{background-image:url(../cover.jpg?v=30)}}
+@media(max-aspect-ratio: 11/10){.art{background-position:50% 50%;background-size:cover}}
+</style>
+</head>
+<body>
+<main>
+ <div class="art" aria-hidden="true"></div><div class="shade"></div>
+ <div class="top">
+  <svg class="mark" aria-hidden="true" viewBox="0 0 80 58" fill="none" stroke="currentColor" stroke-linejoin="round">
+   <path d="M39 47Q37 33 26 31C17 30 10 23 5 13Q26 12 39 25Q52 11 74 13Q68 26 56 30Q43 32 39 47Z" fill="currentColor" stroke="none"/>
+   <path d="M5 41Q33 50 70 23M16 48Q44 53 72 34" stroke-width="1.2"/>
+   <path d="M39 0Q40 8 45 9Q40 10 39 18Q38 10 33 9Q38 8 39 0" fill="currentColor" stroke="none"/>
+  </svg>
+  <button class="action" id="share" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>分享</button>
+  <a class="action" id="download" href="lite.mp4" download="鲸跃星河.mp4"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14l5-5m-5 5-5-5M4 16v5h16v-5"/></svg>下载短片</a>
+ </div>
+ <section class="copy">
+  <h1>鲸跃星河</h1>
+  <p class="english" lang="en">A Whale Among the Stars</p>
+  <div class="cta">
+   <a class="play" href="lite.mp4" id="play" aria-haspopup="dialog"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M1 2a1.6 1.6 0 0 1 2.4-1.4l11.3 7a1.65 1.65 0 0 1 0 2.8l-11.3 7A1.6 1.6 0 0 1 1 16Z"/></svg>播放短片</a>
+   <span class="runtime" aria-label="时长 30 秒">00:30</span>
+  </div>
+  <label class="quality">画质<select id="quality" aria-label="选择播放画质"><option value="lite">流畅 · 省流量</option><option value="hd">高清 · 900p</option></select></label>
+ </section>
+ <div class="foot"><span class="sound"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" aria-hidden="true"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>戴上耳机，听鲸歌</span></div>
+</main>
+<dialog id="cinema" aria-label="鲸跃星河播放器">
+ <button class="exit" id="exit" aria-label="返回封面"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>返回</button>
+ <video controls playsinline webkit-playsinline preload="none" aria-label="鲸跃星河，一头鲸从深海游进银河"></video>
+ <div id="failed" hidden>视频未能加载，请检查网络后重试。<br><a class="more" href="lite.mp4">直接打开视频</a></div>
+</dialog>
+<div id="message" role="status" aria-live="polite"></div>
+<script>
+const find=id=>document.getElementById(id);
+const cinema=find('cinema'), film=document.querySelector('video');
+const play=find('play'), share=find('share'), message=find('message');
+const quality=find('quality');
+const liteURL='lite.mp4';
+const hdURL='../film.mp4?v=30';
+const preferLite=true;
+quality.value=preferLite?'lite':'hd';
+const chosen=()=>quality.value==='lite'?liteURL:hdURL;
+function syncLinks(){
+ for(const link of document.querySelectorAll('a')) link.href=chosen();
+}
+quality.onchange=syncLinks;
+syncLinks();
+play.addEventListener('click',async event=>{
+ if(!cinema.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+ event.preventDefault();
+ find('failed').hidden=true;
+ film.hidden=false;
+ const desired=new URL(chosen(),location.href).href;
+ if(film.src!==desired || film.error){film.src=desired;film.load()}
+ cinema.showModal();
+ film.currentTime=0;
+ try { await film.play() } catch(e) { if(film.error) fail() }
+});
+function fail(){film.hidden=true; find('failed').hidden=false}
+film.addEventListener('error',fail);
+find('exit').onclick=()=>cinema.close();
+cinema.onclose=()=>{film.pause();if(!film.ended && film.readyState<2){film.removeAttribute('src');film.load()}play.focus({preventScroll:true})};
+if(location.protocol==='https:' && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+ share.hidden=false;find('download').hidden=true;
+}
+let timer;
+share.onclick=async()=>{
+ const url=new URL('./',location.href).href;
+ if(navigator.share){
+  try{await navigator.share({title:'鲸跃星河',url});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(url);message.textContent='链接已复制，可以发给朋友了';clearTimeout(timer);timer=setTimeout(()=>message.textContent='',3200)}
+ catch(e){window.prompt('复制这个链接发给朋友',url)}
+};
+</script>
+</body></html>
