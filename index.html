@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#060f20">
-<meta name="description" content="一头鲸从深海游进银河。18 秒原创动画短片，戴上耳机听鲸歌。">
+<meta name="description" content="一头鲸从深海游进银河。30 秒原创动画短片，戴上耳机听鲸歌。">
 <meta property="og:title" content="鲸跃星河">
 <meta property="og:description" content="一头鲸从深海游进银河。">
 <meta property="og:image" content="cover.jpg">
@@ -21,7 +21,7 @@ button{border:0;padding:0;background:none}
 svg{display:block;flex:none}
 main{position:relative;min-height:100vh;min-height:100svh;isolation:isolate;overflow:hidden;display:grid;align-items:center}
 .art,.shade{position:absolute;inset:0;z-index:-2}
-.art{background:url(cover.jpg) 69.6% 50%/cover no-repeat;transform-origin:70% 47%;animation:drift 23s ease-in-out infinite alternate}
+.art{background:url(cover.jpg?v=30) 69.6% 50%/cover no-repeat;transform-origin:70% 47%;animation:drift 23s ease-in-out infinite alternate}
 .shade{z-index:-1;background:linear-gradient(90deg,rgba(6,15,32,.68),rgba(6,15,32,.29) 37%,transparent 63%),linear-gradient(0deg,rgba(6,15,32,.58),transparent 23%,transparent 80%,rgba(6,15,32,.16))}
 @keyframes drift{to{transform:scale(1.036)}}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}}
@@ -99,14 +99,14 @@ video{display:block;width:100%;height:100%;max-width:75vh;max-width:75dvh;max-he
   <p class="english" lang="en">A Whale Among the Stars</p>
   <div class="cta">
    <a class="play" href="film.mp4" id="play" aria-haspopup="dialog"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M1 2a1.6 1.6 0 0 1 2.4-1.4l11.3 7a1.65 1.65 0 0 1 0 2.8l-11.3 7A1.6 1.6 0 0 1 1 16Z"/></svg>播放短片</a>
-   <span class="runtime" aria-label="时长 18 秒">00:18</span>
+   <span class="runtime" aria-label="时长 30 秒">00:30</span>
   </div>
  </section>
  <div class="foot"><span class="sound"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" aria-hidden="true"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>戴上耳机，听鲸歌</span></div>
 </main>
 <dialog id="cinema" aria-label="鲸跃星河播放器">
  <button class="exit" id="exit" aria-label="返回封面"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>返回</button>
- <video src="film.mp4" controls playsinline preload="none" aria-label="鲸跃星河，一头鲸从深海游进银河"></video>
+ <video src="film.mp4?v=30" controls playsinline preload="none" aria-label="鲸跃星河，一头鲸从深海游进银河"></video>
  <div id="failed" hidden>视频未能加载，请检查网络后重试。<br><a class="more" href="film.mp4">直接打开视频</a></div>
 </dialog>
 <div id="message" role="status" aria-live="polite"></div>
