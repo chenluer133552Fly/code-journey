@@ -26,8 +26,8 @@ def put(source, target):
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, destination)
 
-main_base = '5ca4651fcd743ea64576a884181dbed090d366f6'
-pages_base = 'eb37d59f25b27ac877cbd44a6fd6e8bf71408fdd'
+main_base = '30d3c7e2574c756c6992dcb93beef178d93be349'
+pages_base = 'f891ed360bd523b6b2bb2ee19ae8ed73e8b3adba'
 assert not git('status', '--porcelain')
 assert git('rev-parse', 'HEAD') == main_base
 assert git('rev-parse', '--verify', 'refs/remotes/origin/gh-pages') == pages_base
@@ -45,7 +45,7 @@ with ZipFile('鲸跃星河-源码.zip', 'w', ZIP_DEFLATED) as archive:
     for name in sources:
         archive.write(name)
 
-git('switch', '-c', 'gh-pages', 'origin/gh-pages')
+git('switch', 'gh-pages')
 for name in pages:
     put(site/name, name)
 git('add', '--', *pages)

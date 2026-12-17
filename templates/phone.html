@@ -84,7 +84,7 @@ video{display:block;width:100%;height:100%;max-width:75vh;max-width:75dvh;max-he
  .cta{gap:12px;margin-top:22px}.runtime:before{width:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-aspect-ratio: 11/10){.art{background-image:url(../cover.jpg?v=30)}}
+@media(min-aspect-ratio: 11/10){.art{background-image:url(../cover.jpg?v=31)}}
 @media(max-aspect-ratio: 11/10){.art{background-position:50% 50%;background-size:cover}}
 </style>
 </head>
@@ -122,8 +122,8 @@ const find=id=>document.getElementById(id);
 const cinema=find('cinema'), film=document.querySelector('video');
 const play=find('play'), share=find('share'), message=find('message');
 const quality=find('quality');
-const liteURL='lite.mp4';
-const hdURL='../film.mp4?v=30';
+const liteURL='lite.mp4?v=31';
+const hdURL='../film.mp4?v=31';
 const preferLite=true;
 quality.value=preferLite?'lite':'hd';
 const chosen=()=>quality.value==='lite'?liteURL:hdURL;
