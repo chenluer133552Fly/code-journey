@@ -22,7 +22,7 @@ button{border:0;padding:0;background:none}
 svg{display:block;flex:none}
 main{position:relative;min-height:100vh;min-height:100svh;isolation:isolate;overflow:hidden;display:grid;align-items:center}
 .art,.shade{position:absolute;inset:0;z-index:-2}
-.art{background:url(cover.jpg?v=30) 69.6% 50%/cover no-repeat;transform-origin:70% 47%;animation:drift 23s ease-in-out infinite alternate}
+.art{background:url(cover.jpg?v=31) 69.6% 50%/cover no-repeat;transform-origin:70% 47%;animation:drift 23s ease-in-out infinite alternate}
 .shade{z-index:-1;background:linear-gradient(90deg,rgba(6,15,32,.68),rgba(6,15,32,.29) 37%,transparent 63%),linear-gradient(0deg,rgba(6,15,32,.58),transparent 23%,transparent 80%,rgba(6,15,32,.16))}
 @keyframes drift{to{transform:scale(1.036)}}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}}
@@ -121,8 +121,8 @@ const find=id=>document.getElementById(id);
 const cinema=find('cinema'), film=document.querySelector('video');
 const play=find('play'), share=find('share'), message=find('message');
 const quality=find('quality');
-const liteURL='m/lite.mp4';
-const hdURL='film.mp4?v=30';
+const liteURL='m/lite.mp4?v=31';
+const hdURL='film.mp4?v=31';
 const preferLite=matchMedia('(max-width: 850px), (pointer:coarse)').matches || navigator.connection?.saveData;
 quality.value=preferLite?'lite':'hd';
 const chosen=()=>quality.value==='lite'?liteURL:hdURL;
