@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys, os, subprocess
 os.chdir(Path(__file__).resolve().parent)
-sys.path.insert(0,'.renderlib')
+sys.path.insert(0, os.environ.get('RENDERLIB', '.renderlib'))
 import imageio_ffmpeg as ff
 from PIL import Image
 import numpy as np

@@ -1,7 +1,7 @@
 """Generate the fast mobile player and a 3:4 MP4 with startup metadata first."""
-import sys, subprocess, base64, io
+import os, sys, subprocess, base64, io
 from pathlib import Path
-sys.path.insert(0,'.renderlib')
+sys.path.insert(0, os.environ.get('RENDERLIB', '.renderlib'))
 from PIL import Image
 import imageio_ffmpeg as ff
 

@@ -6,6 +6,8 @@
 
 鲸从珊瑚礁上方出发，穿过鱼群，迎着阳光跃出海面，带着星尘游向银河中心。所有画面均由程序生成。随包附有合成音轨和生成音轨的源码。
 
+成片在深海上潜和出水后加入了贴近鲸眼、胸鳍与尾鳍的近景，穿越银河时镜头会跟进旋臂内部。`make_excerpt.py` 会从成片剪出 16.5–30 秒的「穿越银河」独立片段。
+
 ## 重新渲染
 
 推荐 Python 3.12 和支持离屏 OpenGL 3.3 的显卡。在下载的源码目录运行以下命令。
@@ -13,8 +15,11 @@
     python -m pip install --target .renderlib -r requirements.txt
     python film.py --preview
     python film.py
+    python make_excerpt.py
 
 第二条命令生成 frames/board.jpg 关键帧预览，第三条命令生成或更新同目录下的 鲸跃星河.mp4。FFmpeg 由 imageio-ffmpeg 提供。默认以 1440 × 1920 计算，每帧采样两次，出水时采样四次。可用 python film.py --width 1080 降低显存需求。
+
+项目需要 Python 3.12。若使用其他解释器，可先把兼容依赖安装到独立目录，再设置 `RENDERLIB` 环境变量指向该目录。
 
 ## 修改画面和配乐
 
